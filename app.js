@@ -33,7 +33,8 @@ const entries = GLYPHS
 // ---- language ----
 
 // always the browser's language; there's no picker on the page
-const lang = pickLanguage();
+// the site is always in English
+const lang = "en";
 const t = key => (LANGS[lang] && LANGS[lang][key]) || LANGS.en[key] || "";
 const meaning = (entry, l = lang) => (entry.meanings[l] && entry.meanings[l][0]) || entry.meanings.en[0];
 
@@ -52,7 +53,7 @@ function applyLanguage() {
 
 // ---- views ----
 
-const views = ["dictionary", "keyboard"];
+const views = ["dictionary", "keyboard", "poem"];
 
 function showView() {
   const name = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : "dictionary";
@@ -290,7 +291,7 @@ document.getElementById("kb-clear").addEventListener("click", () => {
   kbInput.focus();
 });
 document.getElementById("kb-copy").addEventListener("click", ev => copy(outputText(), ev.currentTarget));
-document.getElementById("kb-image").addEventListener("click", saveImage);
+document.getElementById("kb-image").addEventListener("click", () => saveImage());
 
 function copy(text, button) {
   navigator.clipboard.writeText(text).then(() => {
@@ -301,10 +302,11 @@ function copy(text, button) {
 }
 
 // draw the symbols onto a canvas, wrapping at spaces, and download a PNG
-async function saveImage() {
+// (the poem page passes its own symbols in)
+async function saveImage(given, filename = "common-ground.png") {
   // canvas can't switch the font's own word swaps off, so leftover letters get an
   // invisible break between each one; otherwise "This" would draw as T + "his"
-  const text = convert(kbInput.value)
+  const text = typeof given === "string" ? given : convert(kbInput.value)
     .map(p => typeof p === "string" ? [...p].join("\u200C") : p.entry.char)
     .join("").trim();
   if (!text) return;
@@ -344,7 +346,7 @@ async function saveImage() {
   canvas.toBlob(blob => {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "common-ground.png";
+    a.download = filename;
     a.click();
     URL.revokeObjectURL(a.href);
   });

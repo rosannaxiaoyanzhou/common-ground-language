@@ -32,6 +32,13 @@
             <span data-i18n="nav_keyboard_desc"></span>
           </span>
         </a>
+        <a class="nav-card" href="#poem" data-tab="poem">
+          <span class="nav-icon nav-icon-poem" aria-hidden="true">&#xE003;</span>
+          <span class="nav-text">
+            <strong data-i18n="nav_poem">Poem</strong>
+            <span data-i18n="nav_poem_desc"></span>
+          </span>
+        </a>
       </nav>
     </aside>
 
@@ -65,6 +72,51 @@
         <div class="palette" id="palette"></div>
       </section>
 
+      <!-- poem: finish the first line, and a poem grows from it -->
+      <section id="view-poem" class="view" hidden>
+        <!-- above the canvas: the first-line choices, or the poem's title and tools -->
+        <div class="poem-bar">
+          <div class="filters poem-templates" id="poem-templates" aria-label="First line"></div>
+          <div class="poem-head" id="poem-head" hidden>
+            <h2 id="poem-title"></h2>
+            <div class="poem-actions">
+              <button type="button" class="button" id="poem-read" aria-pressed="false">Read aloud</button>
+              <button type="button" id="poem-image">Save as image</button>
+              <button type="button" id="poem-again">Write another</button>
+            </div>
+            <div class="poem-toggles">
+              <label><input type="checkbox" id="poem-show-words"> Show words</label>
+              <label><input type="checkbox" id="poem-show-sounds"> Show sounds</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- the canvas: every symbol sits in one square of the grid -->
+        <div class="poem-stage" id="poem-stage">
+          <div class="poem-first" id="poem-first"></div>
+          <div class="poem-lines" id="poem-lines" hidden></div>
+          <div class="poem-loading" id="poem-loading" hidden role="progressbar" aria-label="Writing the poem" aria-valuemin="0" aria-valuemax="100">
+            <div class="pbar"><div class="pbar-fill" id="poem-loading-fill"></div></div>
+          </div>
+        </div>
+
+        <!-- under the canvas: the first line in English and Generate -->
+        <div class="poem-under" id="poem-compose">
+          <p class="poem-first-en" id="poem-first-en"></p>
+          <button type="button" class="button poem-go" id="poem-generate" disabled>Generate</button>
+        </div>
+        <p class="note" id="poem-status" aria-live="polite"></p>
+
+        <div class="poem-keys">
+          <div class="poem-keys-bar">
+            <input id="poem-search" type="search" autocomplete="off" placeholder="Type a word…" aria-label="Find a symbol">
+            <button type="button" id="poem-voice">Settings</button>
+          </div>
+          <p class="note" id="poem-palette-hint"></p>
+          <div class="palette" id="poem-palette"></div>
+        </div>
+      </section>
+
     </main>
   </div>
 
@@ -81,9 +133,33 @@
     </form>
   </dialog>
 
+
+  <dialog id="voice">
+    <form method="dialog" class="voice-body" id="voice-form">
+      <button class="detail-close" value="cancel" aria-label="Close">×</button>
+      <h2>Settings</h2>
+      <p class="note">An AI model writes the poem and ElevenLabs reads it. On a public site, use a proxy that keeps the keys on a server; keys typed here stay in this browser only.</p>
+      <label class="field"><span class="field-name">Proxy address (keeps both keys on a server)</span><input id="voice-proxy" type="url" placeholder="https://…workers.dev"></label>
+      <label class="field"><span class="field-name">Anthropic API key (writes the poem)</span><input id="voice-aiKey" type="password" autocomplete="off" placeholder="sk-ant-…"></label>
+      <label class="field"><span class="field-name">Poem model</span><input id="voice-poemModel" type="text"></label>
+      <label class="field"><span class="field-name">ElevenLabs API key (reads it aloud)</span><input id="voice-key" type="password" autocomplete="off" placeholder="sk_…"></label>
+      <label class="field"><span class="field-name">Voice ID</span><input id="voice-voice" type="text"></label>
+      <label class="field"><span class="field-name">Voice model</span>
+        <select id="voice-ttsModel">
+          <option value="eleven_multilingual_v2">Multilingual v2 (most natural)</option>
+          <option value="eleven_v3">v3 (most expressive)</option>
+          <option value="eleven_flash_v2_5">Flash v2.5 (fastest)</option>
+        </select>
+      </label>
+      <button class="button" value="save">Save</button>
+    </form>
+  </dialog>
+
   <script src="i18n.js"></script>
   <script src="data/glyphs.js"></script>
   <script src="data/vocabulary.js"></script>
+  <script src="data/sounds.js"></script>
   <script src="app.js"></script>
+  <script src="poem.js"></script>
 </body>
 </html>

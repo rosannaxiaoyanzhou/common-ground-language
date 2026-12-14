@@ -40,6 +40,8 @@ window.LANGS = {
     download_font: "Download the font",
     about_body: "CommonGround is a typeface designed for people across languages and cultural backgrounds to read and communicate in a more fundamental way. Instead of an alphabet, with its steep learning curve, its language is defined by the relationships between behaviors and intentions.",
     about_font: "Install the font, then type in any app: words become symbols automatically.",
+    nav_poem: "Poem",
+    nav_poem_desc: "Finish a first line, and a poem grows from it, read aloud.",
   },
   zh: {
     name: "中文",
@@ -76,6 +78,8 @@ window.LANGS = {
     download_font: "下载字体",
     about_body: "CommonGround 是一款为不同语言、不同文化背景的人设计的字体，让大家能以更根本的方式阅读和交流。它不依赖学习门槛较高的字母表，而是以行为与意图之间的关系来定义语言。",
     about_font: "安装字体后，在任何软件里打字，词语都会自动变成符号。",
+    nav_poem: "诗",
+    nav_poem_desc: "选几个设置，生成一首符号诗，再听它被读出来。",
   },
   es: {
     name: "Español",
