@@ -462,8 +462,8 @@ $("voice-form").addEventListener("submit", ev => {
 // ElevenLabs reads the poem's Common Ground sounds and says when each
 // character is spoken, so every symbol lights up as it is heard.
 
-// a short silence between words, so each one can be heard on its own
-const WORD_PAUSE = '<break time="0.2s" />';
+// no added silence between words: the voice keeps its own rhythm
+const WORD_PAUSE = "";
 
 function speechText() {
   let text = "";
@@ -475,7 +475,7 @@ function speechText() {
       const sound = soundOf(w.entry).replace(/-/g, "") || "m";
       const said = first ? sound[0].toUpperCase() + sound.slice(1) : sound;
       marks.push({ said, line: li, word: wi });
-      text += said + " " + WORD_PAUSE + " ";
+      text += said + " " + (WORD_PAUSE ? WORD_PAUSE + " " : "");
       first = false;
     });
     text = text.replace(/ $/, "").replace(/ ?<break[^>]*> ?$/, "");
@@ -518,7 +518,7 @@ async function fetchSpeech(text) {
     text,
     model_id: s.ttsModel,
     // lower stability and some style: warmer and less like a machine
-    voice_settings: { stability: 0.35, similarity_boost: 0.8, style: 0.4, use_speaker_boost: true, speed: 0.9 },
+    voice_settings: { stability: 0.4, similarity_boost: 0.8, style: 0.35, use_speaker_boost: true, speed: 0.95 },
   };
   const id = s.voice + "|" + s.ttsModel + "|" + text;
   if (cache.has(id)) return cache.get(id);
